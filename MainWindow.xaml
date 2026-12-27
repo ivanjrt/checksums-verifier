@@ -1,0 +1,83 @@
+<Window x:Class="ChecksumVerifier.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Checksum Verifier" Height="560" Width="720"
+        Icon="app.ico"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        AllowDrop="True" Drop="Window_Drop" DragOver="Window_DragOver"
+        FontFamily="Segoe UI" FontSize="13">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- file picker -->
+            <RowDefinition Height="Auto"/>   <!-- algorithm -->
+            <RowDefinition Height="Auto"/>   <!-- expected -->
+            <RowDefinition Height="Auto"/>   <!-- computed -->
+            <RowDefinition Height="Auto"/>   <!-- match banner -->
+            <RowDefinition Height="Auto"/>   <!-- reset -->
+            <RowDefinition Height="*"/>      <!-- drop hint -->
+        </Grid.RowDefinitions>
+
+        <!-- File picker -->
+        <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                CornerRadius="6" Padding="10" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="FilePathText" Grid.Column="0" Text="No file selected"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           Foreground="{StaticResource MutedBrush}"
+                           FontFamily="Consolas" FontSize="12"/>
+                <Button x:Name="BrowseButton" Grid.Column="1" Content="Browse..."
+                        Margin="12,0,0,0" Click="BrowseButton_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Algorithm dropdown -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="Checksum type" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <ComboBox x:Name="AlgorithmCombo" FontSize="14"
+                      SelectionChanged="AlgorithmCombo_SelectionChanged"/>
+        </StackPanel>
+
+        <!-- Expected checksum -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <TextBlock Text="Expected checksum (paste to compare)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox x:Name="ExpectedBox" FontFamily="Consolas"
+                     TextChanged="ExpectedBox_TextChanged"/>
+        </StackPanel>
+
+        <!-- Computed checksum -->
+        <StackPanel Grid.Row="3" Margin="0,0,0,12">
+            <TextBlock Text="Computed checksum" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox x:Name="ComputedBox" FontFamily="Consolas"
+                     IsReadOnly="True" Foreground="{StaticResource MutedBrush}"/>
+        </StackPanel>
+
+        <!-- Match banner -->
+        <Border x:Name="MatchBanner" Grid.Row="4" CornerRadius="6" Padding="12,10"
+                Background="{StaticResource SurfaceBrush}" Margin="0,0,0,12"
+                Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="MatchIcon" FontSize="22" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock x:Name="MatchText" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Reset -->
+        <Button Grid.Row="5" x:Name="ResetButton" Content="Reset" HorizontalAlignment="Right"
+                Margin="0,0,0,12" Click="ResetButton_Click"/>
+
+        <!-- Drop hint -->
+        <Border Grid.Row="6" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                CornerRadius="6">
+            <TextBlock Text="Tip: drag and drop a file anywhere on this window to checksum it."
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{StaticResource MutedBrush}" FontSize="12"/>
+        </Border>
+    </Grid>
+</Window>
