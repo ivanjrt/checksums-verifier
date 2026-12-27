@@ -1,5 +1,7 @@
 # Checksum Verifier
 
+<img width="699" height="542" alt="image" src="https://github.com/user-attachments/assets/1696de83-10aa-4638-9239-0d5ffe6afc9d" />
+
 A lightweight Windows desktop tool for computing and verifying file checksums. Drop a file in, pick an algorithm, paste an expected checksum, and get an instant green ✓ / red ✗ verdict.
 
 ![Windows](https://img.shields.io/badge/platform-Windows-0078D6) ![.NET](https://img.shields.io/badge/.NET_Framework-4.7.2-512BD4) ![Version](https://img.shields.io/badge/version-1.1.0-blue)
